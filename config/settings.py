@@ -17,6 +17,21 @@ INSTALLED_APPS = [
     'users',
     'tasks'
 ]
+REST_FRAMEWORK = {
+	"DEFAULT_PAGINATION_CLASS"
+		"rest_framework.pagination.PageNumberPagination"
+	"PAGE_SIZE": 10,
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
+SPECTACULAR_SETTINGS = {
+    "SERVE_PERMISSIONS": ["rest_framework.permissions.AllowAny"],
+    "SERVE_AUTHENTICATION": [
+        "rest_framework.authentication.BasicAuthentication"
+    ],
+    "TITLE": "Todo-List API",
+	"DESCRIPTION": "API of todolist website",
+	"VERSION": "1.0.0",
+}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -67,7 +82,7 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 LANGUAGE_CODE = 'en-us'
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Asia/Tashkent'
 USE_I18N = True
 USE_TZ = True
 STATIC_URL = 'static/'

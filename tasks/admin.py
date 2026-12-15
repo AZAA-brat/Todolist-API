@@ -18,7 +18,7 @@ class TaskAdmin(admin.ModelAdmin):
             "fields": ("user", "category", "title", "status", "priority", "deadline"),
         }),
         ("Status", {
-            "fields": ("user", "category", "title", "created_at", "updated_at", "completed_at"),
+            "fields": ("created_at", "updated_at", "completed_at"),
             "classes": ("collapse",),
         })
     )
