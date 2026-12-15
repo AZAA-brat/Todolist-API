@@ -19,12 +19,12 @@ class Category(models.Model):
         return self.name
 
 class Task(models.Model):
-    class Status(models.Model):
-        TODO = "To-do"
-        IN_PROGRESS = "In progress"
-        DONE = "Done"
+    class Status(models.TextChoices):
+        TODO = "todo"
+        IN_PROGRESS = "in progress"
+        DONE = "done"
 
-    class Priority(models.Model):
+    class Priority(models.IntegerChoices):
         LOW = 1, "Low"
         MEDIUM = 2, "Medium"
         HIGH = 3, "High"
@@ -43,10 +43,10 @@ class Task(models.Model):
         related_name="tasks"
     )
     title = models.CharField(max_length=200)
-    description = models.TextField()
-    status = models.CharField(max_length=20, choices=Status.choices, default=Status.IN_PROGRESS)
+    description = models.TextField(blank=True)
+    status = models.CharField(max_length=20, choices=Status.choices, default=Status.TODO)
     priority = models.PositiveSmallIntegerField(choices=Priority.choices, default=Priority.MEDIUM)
-    deadline = models.DateTimeField(null=True, blank=True)
+    deadline = models.DateField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     completed_at = models.DateTimeField(null=True, blank=True, editable=False)
