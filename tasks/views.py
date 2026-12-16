@@ -1,6 +1,7 @@
 from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
 from .serializers import CategorySerializer, TaskSerializer
 from .models import Category, Task
+from .filters import TaskFilter
 from drf_spectacular.utils import extend_schema_view, extend_schema
 
 @extend_schema_view(
@@ -9,9 +10,10 @@ from drf_spectacular.utils import extend_schema_view, extend_schema
 )
 class CategoriesList(ListCreateAPIView):
     serializer_class = CategorySerializer
+    queryset = Category.objects.none()
 
     def get_queryset(self):
-        return Category.objects.filter(user=self.request.user)
+        return Category.objects.filter(user=self.request.user).order_by("-created_at")
 
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
@@ -38,9 +40,13 @@ class CategoriesDetail(RetrieveUpdateDestroyAPIView):
 )
 class TasksList(ListCreateAPIView):
     serializer_class = TaskSerializer
+    queryset = Task.objects.all()
+    filterset_class = TaskFilter
+    search_fields = ["title", "description"]
+    ordering_fields = ["deadline", "priority", "created_at"]
 
     def get_queryset(self):
-        return Task.objects.filter(user=self.request.user)
+        return Task.objects.filter(user=self.request.user).order_by("-created_at")
 
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)

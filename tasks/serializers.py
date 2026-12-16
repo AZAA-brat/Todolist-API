@@ -24,7 +24,7 @@ class TaskSerializer(serializers.ModelSerializer):
         fields = ["id", "title", "description", "category", "status", "priority", "deadline", "is_overdue", "created_at", "updated_at", "completed_at"]
         read_only_fields = ["created_at", "updated_at", "completed_at"]
 
-    def get_is_overdue(self, obj):
+    def get_is_overdue(self, obj) -> bool:
         if obj.deadline is not None and obj.deadline < timezone.localdate() and obj.status != obj.Status.DONE:
             return True
         return False

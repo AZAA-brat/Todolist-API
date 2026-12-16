@@ -5,7 +5,7 @@ from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.authtoken.models import Token
 from .serializers import RegisterSerializer, LoginSerializer, MeSerializer, TokenResponseSerializer
-from drf_spectacular.utils import extend_schema, OpenApiResponse, extend_schema_view
+from drf_spectacular.utils import extend_schema, OpenApiResponse, extend_schema_view, OpenApiTypes
 
 @extend_schema_view(
     post=extend_schema(summary="Create new account", tags=["Authentication"])
@@ -42,10 +42,9 @@ class Login(APIView):
     post=extend_schema(summary="Log out from account", tags=["Authentication"])
 )
 class Logout(APIView):
-
     @extend_schema(
-        request=None,
-        responses={204: "None"}
+        request=OpenApiTypes.NONE,
+        responses={204: None}
     )
     def post(self, request):
         Token.objects.filter(user=request.user).delete()
