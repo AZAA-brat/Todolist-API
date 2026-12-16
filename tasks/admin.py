@@ -22,6 +22,7 @@ class TaskAdmin(admin.ModelAdmin):
             "classes": ("collapse",),
         })
     )
+    readonly_fields = ("created_at", "updated_at", "completed_at")
     list_filter = ("status",)
     search_fields = ("title",)
     list_per_page = 25

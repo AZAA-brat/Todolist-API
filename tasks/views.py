@@ -1,3 +1,60 @@
-from django.shortcuts import render
+from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
+from .serializers import CategorySerializer, TaskSerializer
+from .models import Category, Task
+from drf_spectacular.utils import extend_schema_view, extend_schema
 
-# Create your views here.
+@extend_schema_view(
+    get=extend_schema(summary="Get categories by filtering", tags=["Category"]),
+    post=extend_schema(summary="Create new category", tags=["Category"])
+)
+class CategoriesList(ListCreateAPIView):
+    serializer_class = CategorySerializer
+
+    def get_queryset(self):
+        return Category.objects.filter(user=self.request.user)
+
+    def perform_create(self, serializer):
+        serializer.save(user=self.request.user)
+
+
+
+@extend_schema_view(
+    get=extend_schema(summary="Get category by id", tags=["Categories"]),
+    put=extend_schema(summary="Completely replace category by id", tags=["Categories"]),
+    patch=extend_schema(summary="Update category by id", tags=["Categories"]),
+    delete=extend_schema(summary="Delete category by id", tags=["Categories"])
+)
+class CategoriesDetail(RetrieveUpdateDestroyAPIView):
+    serializer_class = CategorySerializer
+
+    def get_queryset(self):
+        return Category.objects.filter(user=self.request.user).order_by("-created_at")
+
+
+
+@extend_schema_view(
+    get=extend_schema(summary="Get tasks by filtering", tags=["Task"]),
+    post=extend_schema(summary="Create new Task", tags=["Task"])
+)
+class TasksList(ListCreateAPIView):
+    serializer_class = TaskSerializer
+
+    def get_queryset(self):
+        return Task.objects.filter(user=self.request.user)
+
+    def perform_create(self, serializer):
+        serializer.save(user=self.request.user)
+
+
+
+@extend_schema_view(
+    get=extend_schema(summary="Get task by id", tags=["Tasks"]),
+    put=extend_schema(summary="Completely replace task by id", tags=["Tasks"]),
+    patch=extend_schema(summary="Update task by id", tags=["Tasks"]),
+    delete=extend_schema(summary="Delete task by id", tags=["Tasks"])
+)
+class TasksDetail(RetrieveUpdateDestroyAPIView):
+    serializer_class = TaskSerializer
+
+    def get_queryset(self):
+        return Task.objects.filter(user=self.request.user).order_by("-created_at")
