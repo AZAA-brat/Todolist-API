@@ -1,6 +1,9 @@
+import os
 from pathlib import Path
+from dotenv import load_dotenv
+load_dotenv()
 BASE_DIR = Path(__file__).resolve().parent.parent
-SECRET_KEY = 'django-insecure-43bwrjzl5+bvd-j!j=h77&)d9ydygo=^u1_=w7-e)rj@sln-nm'
+SECRET_KEY = os.environ["SECRET_KEY"]
 DEBUG = True
 ALLOWED_HOSTS = []
 INSTALLED_APPS = [
@@ -18,16 +21,21 @@ INSTALLED_APPS = [
     'tasks'
 ]
 REST_FRAMEWORK = {
-	"DEFAULT_PAGINATION_CLASS"
-		"rest_framework.pagination.PageNumberPagination"
-	"PAGE_SIZE": 10,
+    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
+    "PAGE_SIZE": 10,
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': ['rest_framework.permissions.IsAuthenticated'],
+    "DEFAULT_FILTER_BACKENDS": [
+        "django_filters.rest_framework.DjangoFilterBackend",
+        "rest_framework.filters.SearchFilter",
+        "rest_framework.filters.OrderingFilter",
+    ],
 }
 SPECTACULAR_SETTINGS = {
     "SERVE_PERMISSIONS": ["rest_framework.permissions.AllowAny"],
-    "SERVE_AUTHENTICATION": [
-        "rest_framework.authentication.BasicAuthentication"
-    ],
     "TITLE": "Todo-List API",
 	"DESCRIPTION": "API of todolist website",
 	"VERSION": "1.0.0",
