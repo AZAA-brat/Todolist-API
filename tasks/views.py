@@ -10,7 +10,7 @@ from drf_spectacular.utils import extend_schema_view, extend_schema
 )
 class CategoriesList(ListCreateAPIView):
     serializer_class = CategorySerializer
-    queryset = Category.objects.none()
+    queryset = Category.objects.none().order_by("-created_at")
 
     def get_queryset(self):
         return Category.objects.filter(user=self.request.user).order_by("-created_at")
@@ -40,7 +40,7 @@ class CategoriesDetail(RetrieveUpdateDestroyAPIView):
 )
 class TasksList(ListCreateAPIView):
     serializer_class = TaskSerializer
-    queryset = Task.objects.all()
+    queryset = Task.objects.none().order_by("-created_at")
     filterset_class = TaskFilter
     search_fields = ["title", "description"]
     ordering_fields = ["deadline", "priority", "created_at"]
