@@ -1,5 +1,9 @@
+from django.db.models import Q, Count
+from django.utils import timezone
 from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
-from .serializers import CategorySerializer, TaskSerializer
+from rest_framework.response import Response
+from rest_framework.views import APIView
+from .serializers import CategorySerializer, TaskSerializer, TaskSummarySerializer
 from .models import Category, Task
 from .filters import TaskFilter
 from drf_spectacular.utils import extend_schema_view, extend_schema
@@ -64,3 +68,28 @@ class TasksDetail(RetrieveUpdateDestroyAPIView):
 
     def get_queryset(self):
         return Task.objects.filter(user=self.request.user).order_by("-created_at")
+
+
+
+@extend_schema_view(
+    get=extend_schema(summary="Get your tasks summary", tags=["Stats"])
+)
+class TaskSummary(APIView):
+    @extend_schema(responses=TaskSummarySerializer)
+    def get(self, request):
+        tasks = Task.objects.filter(user=request.user)
+        overdue = Q(deadline__lt=timezone.localdate()) & ~Q(status=Task.Status.DONE)
+
+        data = tasks.aggregate(
+            total=Count("id"),
+            todo=Count("id", filter=Q(status=Task.Status.TODO)),
+            in_progress=Count("id", filter=Q(status=Task.Status.IN_PROGRESS)),
+            overdue=Count("id", filter=overdue),
+            done=Count("id", filter=Q(status=Task.Status.DONE))
+        )
+        if data["total"] == 0:
+            data["completion_rate"] = 0
+        else:
+            data["completion_rate"] = round(data["done"] / data["total"] * 100, 1)
+
+        return Response(data)
