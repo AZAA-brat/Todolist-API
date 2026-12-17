@@ -1,12 +1,15 @@
 from django.db.models import Q, Count
+from django.db.models.functions import TruncDate
 from django.utils import timezone
+from rest_framework import status
 from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from .serializers import CategorySerializer, TaskSerializer, TaskSummarySerializer
+from .serializers import CategorySerializer, TaskSerializer, TaskSummarySerializer, DailyItemSerializer, DailySummarySerializer
 from .models import Category, Task
 from .filters import TaskFilter
-from drf_spectacular.utils import extend_schema_view, extend_schema
+from drf_spectacular.utils import extend_schema_view, extend_schema, OpenApiParameter, OpenApiResponse
+from datetime import timedelta
 
 @extend_schema_view(
     get=extend_schema(summary="Get categories by filtering", tags=["Category"]),
@@ -93,3 +96,43 @@ class TaskSummary(APIView):
             data["completion_rate"] = round(data["done"] / data["total"] * 100, 1)
 
         return Response(data)
+
+
+
+@extend_schema_view(
+    get=extend_schema(summary="Get your daily summary", tags=["Stats"])
+)
+class TaskDaily(APIView):
+    @extend_schema(
+        responses={200: DailySummarySerializer, 400: OpenApiResponse(description="Invalid 'days' parameter")},
+        parameters=[OpenApiParameter("days", int, required=False, description="Number of days to include in the summary")]
+    )
+    def get(self, request):
+        try:
+            days = int(request.query_params.get("days", 7))
+        except ValueError:
+            return Response({"detail": "days must be a number"}, status=status.HTTP_400_BAD_REQUEST)
+        if not 1 <= days <= 30:
+            return Response({"detail": "days must be 1-30"}, status=status.HTTP_400_BAD_REQUEST)
+
+        today = timezone.localdate()
+        start = today - timedelta(days=days - 1)
+
+        rows = (
+            Task.objects.filter(user=request.user, completed_at__date__gte=start)
+            .annotate(day=TruncDate("completed_at"))
+            .values("day")
+            .annotate(count=Count("id"))
+        )
+        counts = {row["day"]: row["count"] for row in rows}
+
+        results = []
+        for i in range(days):
+            d = start + timedelta(days=i)
+            results.append({"date": d, "completed": counts.get(d, 0)})
+
+        return Response({
+            "days": days,
+            "total_completed": sum(r["completed"] for r in results),
+            "results": results,
+        })
