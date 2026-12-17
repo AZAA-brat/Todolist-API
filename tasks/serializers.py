@@ -51,6 +51,14 @@ class TaskSummarySerializer(serializers.Serializer):
     overdue = serializers.IntegerField()
     completion_rate = serializers.FloatField()
 
+class DailyItemSerializer(serializers.Serializer):
+    date = serializers.DateField()
+    completed = serializers.IntegerField()
+
+class DailySummarySerializer(serializers.Serializer):
+    days = serializers.IntegerField()
+    total_completed = serializers.IntegerField()
+    results = DailyItemSerializer(many=True)
 
 
 
