@@ -43,6 +43,14 @@ class TaskSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError("the category does not exist or is not yours")
         return value
 
+class TaskSummarySerializer(serializers.Serializer):
+    total = serializers.IntegerField()
+    todo = serializers.IntegerField()
+    in_progress = serializers.IntegerField()
+    done = serializers.IntegerField()
+    overdue = serializers.IntegerField()
+    completion_rate = serializers.FloatField()
+
 
 
 
