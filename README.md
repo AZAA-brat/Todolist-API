@@ -7,8 +7,8 @@
 Project has two models: Category и Task. User I got from `Django`.
 
 **Relationships:**
-- One use has many categories;
-- One use has many tasks;
+- One user has many categories;
+- One user has many tasks;
 - One category might have many tasks, but task might not have a category
 
 **Category model:**
