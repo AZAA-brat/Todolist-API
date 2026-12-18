@@ -117,3 +117,64 @@ Todolist API/
 | GET | `api/tasks{id}` | Get tasks by id | with token |
 | PATCH | `api/tasks{id}` | Partially update task by id | with token |
 | DELETE | `api/tasks{id}` | Delete task by id | with token |
+
+### Working with token
+
+* after you login through `/api/auth/login/` in swagger you get the token from response and authorize like that:
+* Token "your token here"
+
+
+## Setup & Deployment
+
+**1: Clone the repository** 
+```shell
+git clone https://github.com/AZAA-brat/Todolist-API
+cd Todolist-API
+```
+
+**2: Create virtual environment:**
+
+for Mac
+```shell
+python3 -m venv .venv
+source .venv/bin/activate
+```
+for Windows
+```shell
+python -m venv .venv
+.venv/Scripts/activate
+```
+
+**3: Install dependencies:**
+
+```shell
+pip install -r requirements.txt
+```
+
+**4: Setup .env keys**
+
+- Create .env file first, then:
+  - `SECRET_KEY`: run the script below:
+```shell
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
+  - `DEBUG`: True, locally
+  - `ALLOWED_HOSTS`: localhost,127.0.0.1, has a default, so optional
+  - `CORS_ALLOWED_ORIGINS`: Allowed Frontend address, empty is fine unless you have one
+  - `DATABASE_URL:` not needed locally, without it sqlite used
+**5: Run the whole thing**
+
+For mac:
+```shell
+python3 manage.py migrate
+python3 manage.py createsuperuser 
+python3 manage.py runserver
+```
+For win:
+```shell
+py manage.py migrate
+py manage.py createsuperuser
+py manage.py runserver
+```
+
+**`createsuperuser` is optional, its just an access to admin**
