@@ -34,6 +34,7 @@ class CategoriesList(ListCreateAPIView):
 )
 class CategoriesDetail(RetrieveUpdateDestroyAPIView):
     serializer_class = CategorySerializer
+    http_method_names = ["get", "patch", "delete", "head", "options"]
 
     def get_queryset(self):
         return Category.objects.filter(user=self.request.user).order_by("-created_at")
@@ -66,6 +67,7 @@ class TasksList(ListCreateAPIView):
 )
 class TasksDetail(RetrieveUpdateDestroyAPIView):
     serializer_class = TaskSerializer
+    http_method_names = ["get", "patch", "delete", "head", "options"]
 
     def get_queryset(self):
         return Task.objects.filter(user=self.request.user).order_by("-created_at")
