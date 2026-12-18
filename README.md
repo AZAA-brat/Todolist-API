@@ -41,8 +41,15 @@ Todolist API/
 
 ## Tech Stack
 
-**[Python 3.14.7](https://www.python.org/downloads/release/python-3147/):** Backend is written in this version of Python
-    
-**[Django REST framework](https://github.com/encode/django-rest-framework):** toolkit for building WEB API on top of Django
-
+- **[Python 3.14.7](https://www.python.org/downloads/release/python-3147/):** Backend is written in this version of Python
+- **[Django](github.com/django/django):** Python web framework
+- **[Django REST framework](https://github.com/encode/django-rest-framework):** toolkit for building WEB API on top of Django
+- **[Django-filter](https://github.com/carltongibson/django-filter):** filter querysets from url parameters
+- **[dj_database_url](https://github.com/django-commons/dj-database-url):** configures database from `DATABASE_URL
+- **[drf-spectacular](https://github.com/tfranzel/drf-spectacular):** OpenAPI schemas for DRF.
+- **[gunicorn](https://gunicorn.org/):** Production WSGI server for Python.
+- **[whitenoise](https://whitenoise.readthedocs.io/en/stable/):** Serves static files directly.
+- **[python-dotenv](https://pypi.org/project/python-dotenv/):** Loads .env variables into environment.
+- **[psycopg](https://pypi.org/project/psycopg/):** PostgreSQL adapter for Python.
+- **[psycopg[binary]](https://pypi.org/project/psycopg/):** Psycopg with precompiled binary extras.
 
