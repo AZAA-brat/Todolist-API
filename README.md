@@ -153,7 +153,11 @@ pip install -r requirements.txt
 
 **4: Setup .env keys**
 
-- Create .env file first, then:
+- Create .env file first,
+```shell
+touch .env
+```
+- Then:
   - `SECRET_KEY`: run the script below:
 ```shell
 python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
