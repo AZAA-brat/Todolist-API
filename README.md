@@ -1,4 +1,31 @@
-## API service aka (Backend) of Todolist Website called Fusion
+# API service aka (Backend) of Todolist Website called Fusion
+
+- Backend for Fusion website: todolist tracker
+
+## Features
+
+Project has two models: Category и Task. User I got from `Django`.
+
+**Relationships:**
+- One use has many categories;
+- One use has many tasks;
+- One category might have many tasks, but task might not have a category
+
+**Category model:**
+- user: ForeignKey to User. Owner, on_delete=CASCADE
+- name: CharField, up to 50 symbols. Required, unique
+- created_at: DateTimeField, added automatically
+
+**Task model:**
+- user: ForeignKey to User. Owner, on_delete=CASCADE
+- category: ForeignKey to Category. Not required, on_delete=SET_NULL
+- title: CharField, up to 200 symbols. required
+- description: TextField. Not required
+- status: CharField with choices. choices: todo, in_progress, done. By default: todo
+- priority: PositiveSmallIntegerField with choices. 1 low, 2 middle, 3 high. By default: 2
+- deadline: DateField. Not required
+- created_at, updated_at: DateTimeField. Added automatically
+- completed_at: DateTimeField. Blank, until task is completed, added by server
 
 ## Project Structure:
 ```
