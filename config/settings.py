@@ -52,6 +52,7 @@ SPECTACULAR_SETTINGS = {
     "TITLE": "Todo-List API",
 	"DESCRIPTION": "API of todolist website",
 	"VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False
 }
 
 MIDDLEWARE = [
