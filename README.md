@@ -80,3 +80,40 @@ Todolist API/
 - **[psycopg](https://pypi.org/project/psycopg/):** PostgreSQL adapter for Python.
 - **[psycopg[binary]](https://pypi.org/project/psycopg/):** Psycopg with precompiled binary extras.
 
+## Endpoints
+
+### Authentication
+
+| Method | Address | Description | Access |
+|---|---|---|---|
+| POST | `/api/auth/register/` | Registrations: `username`, `email`, `password` | without token |
+| POST | `/api/auth/login/` | Log-in: `username`, `password` | without token |
+| POST | `/api/auth/logout/` | Log-out, `token` is deleted| with token|
+| GET | `/api/auth/me/` | Data of current user | with token |
+
+### Category
+
+| Method | Address | Description | Access |
+|---|---|---|---|
+| GET | `api/categories` | Get categories by filtering | with token |
+| POST | `api/categories` | Create new category | with token |
+| GET | `api/categories{id}` | Get categories by id | with token |
+| PATCH | `api/categories{id}` | Partially update category by id | with token |
+| DELETE | `api/categories{id}` | Delete category by id | with token |
+
+### Stats
+
+| Method | Address | Description | Access |
+|---|---|---|---|
+| GET | `/api/stats/daily/` |  get daily summary | with token |
+| GET | `/api/stats/summary/` |  get tasks summary| with token |
+
+### Tasks
+
+| Method | Address | Description | Access |
+|---|---|---|---|
+| GET | `api/tasks` | Get tasks by filtering | with token |
+| POST | `api/tasks` | Create new task | with token |
+| GET | `api/tasks{id}` | Get tasks by id | with token |
+| PATCH | `api/tasks{id}` | Partially update task by id | with token |
+| DELETE | `api/tasks{id}` | Delete task by id | with token |
