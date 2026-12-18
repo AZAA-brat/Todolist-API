@@ -28,10 +28,9 @@ class CategoriesList(ListCreateAPIView):
 
 
 @extend_schema_view(
-    get=extend_schema(summary="Get category by id", tags=["Categories"]),
-    put=extend_schema(summary="Completely replace category by id", tags=["Categories"]),
-    patch=extend_schema(summary="Update category by id", tags=["Categories"]),
-    delete=extend_schema(summary="Delete category by id", tags=["Categories"])
+    get=extend_schema(summary="Get category by id", tags=["Category"]),
+    patch=extend_schema(summary="Update category by id", tags=["Category"]),
+    delete=extend_schema(summary="Delete category by id", tags=["Category"])
 )
 class CategoriesDetail(RetrieveUpdateDestroyAPIView):
     serializer_class = CategorySerializer
@@ -61,10 +60,9 @@ class TasksList(ListCreateAPIView):
 
 
 @extend_schema_view(
-    get=extend_schema(summary="Get task by id", tags=["Tasks"]),
-    put=extend_schema(summary="Completely replace task by id", tags=["Tasks"]),
-    patch=extend_schema(summary="Update task by id", tags=["Tasks"]),
-    delete=extend_schema(summary="Delete task by id", tags=["Tasks"])
+    get=extend_schema(summary="Get task by id", tags=["Task"]),
+    patch=extend_schema(summary="Update task by id", tags=["Task"]),
+    delete=extend_schema(summary="Delete task by id", tags=["Task"])
 )
 class TasksDetail(RetrieveUpdateDestroyAPIView):
     serializer_class = TaskSerializer
