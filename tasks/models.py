@@ -21,7 +21,7 @@ class Category(models.Model):
 class Task(models.Model):
     class Status(models.TextChoices):
         TODO = "todo"
-        IN_PROGRESS = "in progress"
+        IN_PROGRESS = "in_progress"
         DONE = "done"
 
     class Priority(models.IntegerChoices):

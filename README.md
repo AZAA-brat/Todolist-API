@@ -181,4 +181,4 @@ py manage.py createsuperuser
 py manage.py runserver
 ```
 
-**`createsuperuser` is optional, its just an access to admin**
+**`createsuperuser` is optional, it's just an access to admin**
