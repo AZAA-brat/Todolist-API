@@ -13,15 +13,7 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Task)
 class TaskAdmin(admin.ModelAdmin):
-    fieldsets = (
-        ("Main page", {
-            "fields": ("user", "category", "title", "status", "priority", "deadline"),
-        }),
-        ("Status", {
-            "fields": ("created_at", "updated_at", "completed_at"),
-            "classes": ("collapse",),
-        })
-    )
+    list_display = ("user", "category", "title", "status", "priority", "deadline")
     readonly_fields = ("created_at", "updated_at", "completed_at")
     list_filter = ("status",)
     search_fields = ("title",)
